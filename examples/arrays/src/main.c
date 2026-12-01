@@ -15,88 +15,32 @@ int main()
 
     //Fill array by random numbers
 
-    /*for (i = 0; i < size; ++i)
-    {
-        array[i] = rand() % (max - min + 1) + min;
-    }*/
+	randomize_array(array, size, min, max);
 
+	printf("Before sorting:\n");
     //Print array before sorting
-    PRINT_ARRAY(array, size);
+    //PRINT_ARRAY(array, size);
+	print_array(array, size);
+	check_array_sorted(array, size);
 
     printf("\n");
 
-    
-    //Insertion sort O(n^2)
-    //for (i = 0; i < size; ++i)
-    //{
-    //    int k = array[i];
+    //SELECTION_SORT(array, size);
+	selection_sort(array, size);
 
-    //    int j;
-    //    //Find position to insert
-    //    for (j = i - 1; j >= 0 && array[j] > k; --j)
-    //    {
-    //        array[j + 1] = array[j];
-    //    }
+    printf("After sorting:\n");
 
-    //    array[j + 1] = k;
+    print_array(array, size);
 
-    //}
+    check_array_sorted(array, size);
 
-    int k = 441;
+    printf("\n");
+    int k;
 
-    int index = -1;
+	printf("Enter number to search: "); 
+	scanf("%d", &k);
 
-    /*for (i = 0; i < size; ++i)
-    {
-        if (k == array[i])
-        {
-            index = i;
-            break;
-        }
-    }*/
-
-    SELECTION_SORT(array, size);
-
-
-    int left = 0, right = size - 1;
-
-    do
-    {
-        if (k == array[left])
-        {
-            index = left;
-            break;
-        }
-
-        if (k == array[right])
-        {
-            index = right;
-            break;
-        }
-
-        int mid = (left + right) / 2;
-
-        if (k == array[mid])
-        {
-            index = mid;
-            break;
-        }
-
-        if (k > array[mid])
-        {
-            left = mid;
-        }
-        else if (k < array[mid])
-        {
-            right = mid;
-        }
-
-        if (right - left == 1)
-        {
-            break;
-        }
-    } while (left < right);
-
+	int index = binary_search(array, size, k);
     
     if (index == -1)
     {
@@ -105,9 +49,6 @@ int main()
     else {
         printf("Found in position %d\n", index);
     }
-
-    //Print array after sorting
-    PRINT_ARRAY(array, size);
 
     return 0;
 }
