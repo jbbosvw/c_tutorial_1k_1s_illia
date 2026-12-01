@@ -1,4 +1,4 @@
-project("arrays")
+project("arrays-demo")
 
 include_directories(include)
 
