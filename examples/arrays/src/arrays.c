@@ -1,4 +1,5 @@
 #include "arrays.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -85,6 +86,7 @@ int binary_search(int* array, int size, int key)
 void randomize_array(int* array, int size, int min, int max)
 {
 	srand(time(NULL));
+
 	for (int i = 0; i < size; ++i)
 	{
 		array[i] = rand() % (max - min + 1) + min;
@@ -140,5 +142,30 @@ void check_array_sorted(int* array, int size)
 	default:
 		printf("Unknown order type\n");
 		break;
+	}
+}
+
+sort_func_t get_sort_function()
+{
+	sort_func_t sort_funcs[] = { selection_sort, insertion_sort };
+
+	while (1)
+	{
+		printf("Selection sort: 1\n");
+		printf("Insertion sort: 2\n");
+
+		printf("Enter your choice: ");
+		int choice;
+		
+		scanf("%d", &choice);
+		
+		if (choice >= 1 && choice <= 2)
+		{
+			return sort_funcs[choice - 1];
+		}
+		else
+		{
+			printf("Invalid choice. Please try again.\n");
+		}
 	}
 }

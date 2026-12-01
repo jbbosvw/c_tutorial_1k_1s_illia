@@ -29,6 +29,8 @@ for (i = 0; i < size - 1; ++i) \
     } \
 }
 
+typedef void (*sort_func_t)(int* array, int size);
+
 void selection_sort(int *array, int size);
 
 void insertion_sort(int* array, int size);
@@ -50,3 +52,5 @@ enum ORDER_TYPE
 enum ORDER_TYPE is_array_sorted(int* array, int size);
 
 void check_array_sorted(int* array, int size);
+
+sort_func_t get_sort_function();

@@ -1,5 +1,15 @@
 #include "app.h"
 
+double f_tab(double x)
+{
+	return x * x;
+}
+
+double f_tab2(double x)
+{
+    return x * x * x - 3*x*x +5 *x - 2;
+}
+
 int main()
 {
     
@@ -17,6 +27,8 @@ int main()
 
 	randomize_array(array, size, min, max);
 
+	sort_func_t sort_func = get_sort_function();
+
 	printf("Before sorting:\n");
     //Print array before sorting
     //PRINT_ARRAY(array, size);
@@ -26,7 +38,7 @@ int main()
     printf("\n");
 
     //SELECTION_SORT(array, size);
-	selection_sort(array, size);
+	sort_func(array, size);
 
     printf("After sorting:\n");
 

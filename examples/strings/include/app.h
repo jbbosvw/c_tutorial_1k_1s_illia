@@ -9,3 +9,5 @@
 void str_lower(char* str);
 
 void str_upper(char* str);
+
+int count_line(char* str);
