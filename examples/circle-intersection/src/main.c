@@ -1,9 +1,5 @@
 #include "app.h"
 
-#define SQR(x) ((x) * (x))
-
-#define CIRCLE_IN(x,y,R) (SQR(x) + SQR(y) <= SQR(R))
-
 int main()
 {
 	//x^2 + y^2 <= 1
@@ -22,23 +18,30 @@ int main()
 		return 1;
 	}
 
-	/*if (SQR(x) + SQR(y) <= 1.0 && SQR(x + 1.0) + SQR(y) <= 1.0)
+
+	//if (point_in_circle(0.0, 0.0, 1.0, x, y) && point_in_circle(-1.0, 0.0, 1.0, x, y))
+	//{
+	//	printf("Point (%.2lf, %.2lf) is inside the intersection of circles\n", x, y);
+	//}
+	//else
+	//{
+	//	printf("Point (%.2lf, %.2lf) is outside the intersection of circles\n", x, y);
+	//}
+
+	int r1 = 0, r2 = 0;
+
+	point_in_circle_2(0.0, 0.0, 1.0, x, y, &r1);
+
+	point_in_circle_2(-1.0, 0.0, 1.0, x, y, &r2);
+
+	if (r1 && r2)
 	{
 		printf("Point (%.2lf, %.2lf) is inside the intersection of circles\n", x, y);
 	}
 	else
 	{
 		printf("Point (%.2lf, %.2lf) is outside the intersection of circles\n", x, y);
-	}*/
-
-	if (CIRCLE_IN(x, y, 1.0) && CIRCLE_IN(x + 1.0, y, 1.0))
-	{
-		printf("Point (%.2lf, %.2lf) is inside the intersection of circles\n", x, y);
-	}
-	else
-	{
-		printf("Point (%.2lf, %.2lf) is outside the intersection of circles\n", x, y);
 	}
 
-    return 0;
+	return 0;
 }
